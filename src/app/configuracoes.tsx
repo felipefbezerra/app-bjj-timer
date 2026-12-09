@@ -147,7 +147,7 @@ export default function Configuracoes() {
           </View>
         </View>
 
-        <Txt f="reg" size={15} color={C.muted} style={{ textAlign: 'center' }}>Temporizador BJJ · feito para o tatame</Txt>
+        <Txt f="reg" size={15} color={C.muted} style={{ textAlign: 'center' }}>SenseiDigital · feito para o tatame</Txt>
       </ScrollView>
     </Screen>
   );

@@ -184,7 +184,7 @@ export default function Treinos() {
             })}
           </View>
 
-          <Txt f="reg" size={13} color={C.muted} style={{ textAlign: 'center' }}>Temporizador BJJ · app em construção</Txt>
+          <Txt f="reg" size={13} color={C.muted} style={{ textAlign: 'center' }}>SenseiDigital · app em construção</Txt>
         </View>
       } />
 
