@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useC } from '@/lib/theme';
+import { DARK, useC } from '@/lib/theme';
 import { Txt, useShort } from './ui';
 
 // Folha que sobe de baixo para editar valores.
@@ -15,7 +15,7 @@ export function Sheet({ open, title, onClose, children, actions }: { open: boole
     <Modal visible={open} transparent animationType="slide" supportedOrientations={['portrait', 'landscape']} onRequestClose={onClose}>
       <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,.55)' }}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Fechar" />
-        <View style={{ backgroundColor: C.dark ? C.panel : '#f6f4ee', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingHorizontal: 20, paddingTop: short ? 14 : 20,
+        <View style={{ backgroundColor: C.dark ? DARK.panel : '#f6f4ee', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingHorizontal: 20, paddingTop: short ? 14 : 20,
           paddingBottom: Math.max(short ? 12 : 20, insets.bottom + 8), maxHeight: short ? '94%' : '88%', gap: short ? 10 : 16, width: '100%', maxWidth: 600, alignSelf: 'center' }}>
           <Txt f="title" size={short ? 20 : 24} caps>{title}</Txt>
           <ScrollView contentContainerStyle={{ gap: 14 }} keyboardShouldPersistTaps="handled">{children}</ScrollView>

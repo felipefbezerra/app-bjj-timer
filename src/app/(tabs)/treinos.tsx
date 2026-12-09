@@ -1,14 +1,13 @@
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Alert, Pressable, TextInput, View } from 'react-native';
 
 import { Belt } from '@/components/belt';
-import { ContaLinha, ContaSheet } from '@/components/conta';
+import { IconGear } from '@/components/icons';
 import { Sheet, SheetActions, Stepper } from '@/components/sheet';
-import { Label, Panel, PrimaryButton, Screen, Split, Txt, useWide } from '@/components/ui';
-import { Nuvem } from '@/lib/nuvem';
+import { IconButton, Label, Panel, PrimaryButton, Screen, Split, Txt, useWide } from '@/components/ui';
 import { blockColor } from '@/lib/plano';
-import { Sound } from '@/lib/sound';
-import { useStore, type Profile, type Session, type SoundMode, type ThemeMode } from '@/lib/store';
+import { useStore, type Profile, type Session } from '@/lib/store';
 import { BELT_ORDER, BELTS, beltLook, F, useC } from '@/lib/theme';
 
 const MONTHS = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
@@ -32,8 +31,6 @@ export default function Treinos() {
   const C = useC();
   const b = beltLook(st.profile.belt, C);
   const [profile, setProfile] = useState<(Profile & { goal: number }) | null>(null);
-  const [settings, setSettings] = useState(false);
-  const [conta, setConta] = useState(false);
   const [view, setView] = useState(() => { const d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; });
   const [draft, setDraft] = useState<Draft | null>(null);
   const [open, setOpen] = useState<{ s: Session; confirm: boolean } | null>(null);
@@ -88,6 +85,10 @@ export default function Treinos() {
     <Screen>
       <Split style={{ paddingTop: 18 }} left={
         <View style={{ paddingHorizontal: 20, gap: 14 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+            <Txt f="title" size={30} caps>Treinos</Txt>
+            <IconButton label="Configurações" onPress={() => router.push('/configuracoes')}><IconGear color={C.fg} /></IconButton>
+          </View>
           <Panel stitch style={{ gap: 14, borderRadius: 18 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <View style={{ gap: 2, flex: 1 }}>
@@ -183,12 +184,6 @@ export default function Treinos() {
             })}
           </View>
 
-          {Nuvem.ligada && <ContaLinha onPress={() => setConta(true)} />}
-          <Pressable accessibilityRole="button" onPress={() => setSettings(true)}
-            style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 18, borderRadius: 16, backgroundColor: C.panel }}>
-            <View><Txt f="semi" size={20} caps>Ajustes</Txt><Txt f="med" size={14} color={C.muted} caps>Som, voz e meta semanal</Txt></View>
-            <Txt size={24} color={C.muted}>›</Txt>
-          </Pressable>
           <Txt f="reg" size={13} color={C.muted} style={{ textAlign: 'center' }}>Temporizador BJJ · app em construção</Txt>
         </View>
       } />
@@ -222,46 +217,6 @@ export default function Treinos() {
           <Stepper label="Graus" value={String(profile.degrees)} onMinus={() => setProfile({ ...profile, degrees: Math.max(0, profile.degrees - 1) })} onPlus={() => setProfile({ ...profile, degrees: Math.min(BELTS[profile.belt].max, profile.degrees + 1) })} />
           <Stepper label="Meta de treinos por semana" value={String(profile.goal)} onMinus={() => setProfile({ ...profile, goal: Math.max(1, profile.goal - 1) })} onPlus={() => setProfile({ ...profile, goal: Math.min(14, profile.goal + 1) })} />
         </>}
-      </Sheet>
-
-      <ContaSheet open={conta} onClose={() => setConta(false)} />
-
-      <Sheet open={settings} title="Ajustes" onClose={() => setSettings(false)}
-        actions={<PrimaryButton label="Pronto" height={52} onPress={() => setSettings(false)} />}>
-        <Label size={13}>Som durante o treino</Label>
-        <View style={{ flexDirection: 'row', gap: 6, backgroundColor: C.ground, borderRadius: 12, padding: 4 }}>
-          {([['voice', 'Voz'], ['beep', 'Só bipes'], ['mute', 'Mudo']] as [SoundMode, string][]).map(([k, t]) => (
-            <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: st.sound === k }} onPress={() => st.set({ sound: k })}
-              style={{ flex: 1, paddingVertical: 10, borderRadius: 9, alignItems: 'center', backgroundColor: st.sound === k ? C.line2 : 'transparent' }}>
-              <Txt f="semi" size={16} color={st.sound === k ? C.fg : C.muted} caps>{t}</Txt>
-            </Pressable>
-          ))}
-        </View>
-        {!(Sound.hasSilentSwitch && st.silentPlay) && <Txt f="reg" size={14} color={C.muted}>A voz e os bipes tocam por cima da música de outros apps, como Spotify e YouTube, sem pausá-la.</Txt>}
-        {Sound.hasSilentSwitch && <>
-          <Label size={13}>iPhone no silencioso</Label>
-          <View style={{ flexDirection: 'row', gap: 6, backgroundColor: C.ground, borderRadius: 12, padding: 4 }}>
-            {([[false, 'Ficar mudo'], [true, 'Tocar']] as [boolean, string][]).map(([k, t]) => (
-              <Pressable key={t} accessibilityRole="button" accessibilityState={{ selected: st.silentPlay === k }} onPress={() => st.set({ silentPlay: k })}
-                style={{ flex: 1, paddingVertical: 10, borderRadius: 9, alignItems: 'center', backgroundColor: st.silentPlay === k ? C.line2 : 'transparent' }}>
-                <Txt f="semi" size={16} color={st.silentPlay === k ? C.fg : C.muted} caps>{t}</Txt>
-              </Pressable>
-            ))}
-          </View>
-          <Txt f="reg" size={14} color={C.muted}>{st.silentPlay
-            ? 'Os bipes e a voz tocam mesmo com a chave no silencioso, mas a música de outros apps, como o Spotify, pausa durante o treino.'
-            : 'Com a chave no silencioso o treino fica sem som. Escolha Tocar para ouvir mesmo assim (a música de outros apps pausa durante o treino).'}</Txt>
-        </>}
-        <Label size={13}>Tema</Label>
-        <View style={{ flexDirection: 'row', gap: 6, backgroundColor: C.ground, borderRadius: 12, padding: 4 }}>
-          {([['auto', 'Automático'], ['light', 'Claro'], ['dark', 'Escuro']] as [ThemeMode, string][]).map(([k, t]) => (
-            <Pressable key={k} accessibilityRole="button" accessibilityState={{ selected: st.theme === k }} onPress={() => st.set({ theme: k })}
-              style={{ flex: 1, paddingVertical: 10, borderRadius: 9, alignItems: 'center', backgroundColor: st.theme === k ? C.line2 : 'transparent' }}>
-              <Txt f="semi" size={16} color={st.theme === k ? C.fg : C.muted} caps>{t}</Txt>
-            </Pressable>
-          ))}
-        </View>
-        <Txt f="reg" size={14} color={C.muted}>Automático segue o tema claro ou escuro do celular. A tela do treino fica sempre escura, com o fundo na cor da fase.</Txt>
       </Sheet>
 
       <Sheet open={!!draft} title="Registrar treino" onClose={() => setDraft(null)}

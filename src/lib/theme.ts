@@ -20,9 +20,24 @@ export const DARK = {
   bar: 'rgba(17,19,21,.96)',
   stitch: 'rgba(255,255,255,.10)',
   ring: 'rgba(243,241,234,.25)',
+  // Fundo de tecido de kimono escolhido nas configurações (null = liso).
+  tex: null as TexKey | null,
 };
 
 export type Palette = typeof DARK;
+export type TexKey = 'claro' | 'escuro';
+export type Fundo = 'liso' | 'tecido';
+
+export const TEXTURES: Record<TexKey, number> = {
+  claro: require('@/assets/textures/tecido-claro.jpg'),
+  escuro: require('@/assets/textures/tecido-escuro.jpg'),
+};
+
+// Com o tecido, os painéis do tema escuro ficam um pouco transparentes para a trama aparecer.
+export function comFundo(base: Palette, fundo: Fundo): Palette {
+  if (fundo !== 'tecido') return base;
+  return { ...base, tex: base.dark ? 'escuro' : 'claro', panel: base.dark ? 'rgba(27,30,33,.88)' : base.panel };
+}
 
 // Versão clara: fundo claro, texto grafite e as cores das fases mais escuras para ler bem no fundo claro.
 export const LIGHT: Palette = {
@@ -43,6 +58,7 @@ export const LIGHT: Palette = {
   bar: 'rgba(246,244,238,.94)',
   stitch: 'rgba(0,0,0,.14)',
   ring: 'rgba(23,24,26,.25)',
+  tex: null,
 };
 
 export const ThemeCtx = createContext<Palette>(DARK);

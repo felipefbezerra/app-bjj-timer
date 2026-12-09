@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
+import { ImageBackground, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View, type StyleProp, type TextProps, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { F, TONES, useC, type ToneKey } from '@/lib/theme';
+import { F, TEXTURES, TONES, useC, type ToneKey } from '@/lib/theme';
 
 type TxtProps = TextProps & { f?: keyof typeof F; size?: number; color?: string; caps?: boolean; track?: number; style?: StyleProp<TextStyle> };
 
@@ -22,9 +22,16 @@ export function Txt({ f = 'med', size = 16, color, caps, track, style, ...rest }
   );
 }
 
-// Fundo liso da tela; no treino, na cor da fase.
+// Fundo da tela: liso ou tecido, como escolhido nas configurações. No treino, sempre liso na cor da fase.
 export function Backdrop({ tone, children, style }: { tone?: ToneKey; children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const C = useC();
+  if (!tone && C.tex) {
+    return (
+      <ImageBackground source={TEXTURES[C.tex]} resizeMode="cover" imageStyle={{ width: '100%', height: '100%' }} style={[{ flex: 1, backgroundColor: C.ground }, style]}>
+        {children}
+      </ImageBackground>
+    );
+  }
   return <View style={[{ flex: 1, backgroundColor: tone ? TONES[tone] : C.ground }, style]}>{children}</View>;
 }
 
