@@ -328,7 +328,7 @@ function Done({ run, onClose, landscape }: { run: Run; onClose: () => void; land
   const who = st.profile.name ? `Oss, ${st.profile.name}!` : 'Oss!';
 
   const share = () => Share.share({
-    message: `Treino concluído no Temporizador BJJ: ${run.rounds} ${run.mode === 'circuito' ? 'estações' : 'voltas'}, ${minutes} min de ${run.mode === 'circuito' ? 'exercício' : 'luta'}${run.done.length ? ` (${run.done.join(', ')})` : ''}. ${who}`,
+    message: `Treino concluído no SenseiDigital: ${run.rounds} ${run.mode === 'circuito' ? 'estações' : 'voltas'}, ${minutes} min de ${run.mode === 'circuito' ? 'exercício' : 'luta'}${run.done.length ? ` (${run.done.join(', ')})` : ''}. ${who}`,
   }).catch(() => {});
 
   const body = (

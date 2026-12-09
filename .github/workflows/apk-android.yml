@@ -47,19 +47,19 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a
 
       - name: Separar o APK
-        run: cp android/app/build/outputs/apk/release/app-release.apk bjj-timer.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk senseidigital.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: bjj-timer-apk
-          path: bjj-timer.apk
+          name: senseidigital-apk
+          path: senseidigital.apk
 
       - name: Publicar em Releases
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "apk-${{ github.run_number }}" bjj-timer.apk \
+          gh release create "apk-${{ github.run_number }}" senseidigital.apk \
             --target "${{ github.sha }}" --prerelease \
             --title "APK de teste #${{ github.run_number }}" \
-            --notes "Versão de teste do app, gerada a partir do commit ${GITHUB_SHA::7}. Baixe o bjj-timer.apk no celular Android e abra para instalar."
+            --notes "Versão de teste do app, gerada a partir do commit ${GITHUB_SHA::7}. Baixe o senseidigital.apk no celular Android e abra para instalar."

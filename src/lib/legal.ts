@@ -13,9 +13,9 @@ const DATA = '9 de dezembro de 2026';
 export const PRIVACIDADE: Doc = {
   titulo: 'Política de privacidade',
   data: DATA,
-  resumo: 'O Temporizador BJJ não tem conta nem login e não envia seus treinos para nenhum servidor. Tudo o que você registra fica no seu aparelho.',
+  resumo: 'O SenseiDigital não tem conta nem login e não envia seus treinos para nenhum servidor. Tudo o que você registra fica no seu aparelho.',
   secoes: [
-    { t: 'Quem cuida do app', p: ['O Temporizador BJJ é feito e mantido por um desenvolvedor independente, que é o responsável por esta política.'] },
+    { t: 'Quem cuida do app', p: ['O SenseiDigital é feito e mantido por um desenvolvedor independente, que é o responsável por esta política.'] },
     { t: 'O que fica no seu aparelho', p: [
       'Seu perfil (nome, faixa, graus e meta da semana), os treinos que você faz ou registra, seus planos de treino, as posições que você cria e as configurações de som, tema e fundo.',
       'Esses dados ficam guardados no próprio celular, ou no navegador na versão web. Nós não temos acesso a eles.',
@@ -41,7 +41,7 @@ export const PRIVACIDADE: Doc = {
 export const TERMOS: Doc = {
   titulo: 'Termos de uso',
   data: DATA,
-  resumo: 'Ao usar o Temporizador BJJ, você concorda com estes termos. Eles são curtos: leia antes de treinar.',
+  resumo: 'Ao usar o SenseiDigital, você concorda com estes termos. Eles são curtos: leia antes de treinar.',
   secoes: [
     { t: 'O que é o app', p: ['Um temporizador para treinos de jiu-jitsu, com combates, circuitos, cronômetro, planos de treino e registro dos seus treinos. O uso é gratuito.'] },
     { t: 'Saúde e segurança', p: [

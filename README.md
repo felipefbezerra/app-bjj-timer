@@ -1,6 +1,6 @@
-# BJJ Timer (app)
+# SenseiDigital (app)
 
-Versão em app do Temporizador BJJ, feita com React Native (Expo) e o design "Tatame".
+SenseiDigital: versão em app do Temporizador BJJ, feita com React Native (Expo) e o design "Tatame".
 Roda em Android e iPhone com o mesmo código. **App em construção**, ainda não publicado nas lojas.
 
 ## O que tem
@@ -57,7 +57,7 @@ npm run build:web   # gera a pasta dist (expo export + service worker para abrir
 
 A cada mudança no `main`, o GitHub Actions gera um APK de teste e publica em
 [Releases](https://github.com/felipefbezerra/app-bjj-timer/releases).
-No celular Android, abra a release mais recente, baixe o `bjj-timer.apk` e toque nele para instalar
+No celular Android, abra a release mais recente, baixe o `senseidigital.apk` e toque nele para instalar
 (o Android pede para permitir a instalação de apps de fora da Play Store).
 Para gerar na hora, use **Actions → APK Android → Run workflow**.
 
