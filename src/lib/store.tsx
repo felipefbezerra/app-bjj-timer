@@ -5,7 +5,7 @@ import { readLegacy } from './legacy';
 import { Nuvem } from './nuvem';
 import { CAMPOS_PERFIL } from './nuvem/mesclar';
 import { type Plan } from './plano';
-import { BELTS, type BeltKey } from './theme';
+import { BELTS, type BeltKey, type Fundo } from './theme';
 import { DEFAULT_CIRCUITO, type CircuitoConfig, type CircuitoPresetId, type CombateConfig, type Mode } from './sequence';
 
 export type Profile = { name: string; belt: BeltKey; degrees: number };
@@ -24,6 +24,8 @@ type Data = {
   // Já mostrou o aviso "Sem som? Confira o silencioso".
   silentTip: boolean;
   theme: ThemeMode;
+  // Fundo das telas: cor lisa ou tecido de kimono.
+  fundo: Fundo;
   weeklyGoal: number;
   preset: PresetId;
   custom: CombateConfig;
@@ -45,6 +47,7 @@ const DEFAULTS: Data = {
   silentPlay: false,
   silentTip: false,
   theme: 'auto',
+  fundo: 'liso',
   weeklyGoal: 4,
   preset: 'aula',
   custom: DEFAULT_CUSTOM,

@@ -6,7 +6,7 @@ import type { Plan } from '../plano';
 import type { Session } from '../store';
 
 // Campos que viajam no perfil. Os do silencioso do iPhone ficam só no aparelho.
-export const CAMPOS_PERFIL = ['profile', 'weeklyGoal', 'sound', 'theme', 'preset', 'custom', 'circuito', 'circuitoPreset', 'positions'] as const;
+export const CAMPOS_PERFIL = ['profile', 'weeklyGoal', 'sound', 'theme', 'fundo', 'preset', 'custom', 'circuito', 'circuitoPreset', 'positions'] as const;
 export type CampoPerfil = (typeof CAMPOS_PERFIL)[number];
 
 export type Dados = { history: Session[]; plans: Plan[] } & Record<CampoPerfil, unknown>;

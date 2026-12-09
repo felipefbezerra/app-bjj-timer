@@ -1,20 +1,21 @@
 import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { useAppFonts } from '@/lib/fonts';
 import { RunStore, setPendingRun } from '@/lib/runner';
 import { StoreProvider, useStore } from '@/lib/store';
-import { DARK, LIGHT, ThemeCtx } from '@/lib/theme';
+import { comFundo, DARK, LIGHT, ThemeCtx } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
 function Gate() {
-  const { ready, theme } = useStore();
+  const { ready, theme, fundo } = useStore();
   const system = useColorScheme();
-  const C = (theme === 'auto' ? system === 'light' : theme === 'light') ? LIGHT : DARK;
+  const claro = theme === 'auto' ? system === 'light' : theme === 'light';
+  const C = useMemo(() => comFundo(claro ? LIGHT : DARK, fundo), [claro, fundo]);
   const [fonts, fontError] = useAppFonts();
   // Se uma fonte não chegar (internet fraca), o app abre mesmo assim com a fonte do sistema, em vez de ficar na tela escura.
   const ok = ready && (fonts || !!fontError);
@@ -36,6 +37,9 @@ function Gate() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="plano" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="receber" options={{ animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="configuracoes" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="privacidade" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="termos" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="treino" options={{ presentation: 'fullScreenModal', gestureEnabled: false, animation: 'fade', contentStyle: { backgroundColor: DARK.ground } }} />
       </Stack>
     </ThemeCtx.Provider>
