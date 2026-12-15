@@ -16,4 +16,5 @@ android {
 
 dependencies {
   implementation "androidx.activity:activity:1.9.3"
+  implementation "androidx.lifecycle:lifecycle-runtime:2.6.1"
 }
